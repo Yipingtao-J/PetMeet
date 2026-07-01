@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宠遇 PetMeet</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --orange: #ff7a1a;
+      --orange2: #ff9d42;
+      --orange3: #fff1e4;
+      --brown: #4b2f20;
+      --text: #24201d;
+      --sub: #7a6a5c;
+      --light: #f7f7f7;
+      --line: #eeeeee;
+      --green: #49ba78;
+      --blue: #4ea3ef;
+      --red: #ff6767;
+      --shadow: 0 14px 38px rgba(81, 47, 24, 0.12);
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 6%, rgba(255, 190, 111, .35), transparent 30%),
+        radial-gradient(circle at 92% 18%, rgba(255, 127, 76, .20), transparent 34%),
+        linear-gradient(180deg, #fff8ef 0%, #f6f6f6 42%, #f7f7f7 100%);
+      color: var(--text);
+    }
+
+    .stage {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 28px 14px;
+    }
+
+    .phone {
+      width: 430px;
+      min-height: 930px;
+      background: #fff;
+      border-radius: 38px;
+      overflow: hidden;
+      box-shadow: 0 28px 90px rgba(78, 46, 25, .22);
+      border: 1px solid rgba(255, 255, 255, .8);
+      position: relative;
+    }
+
+    .topbar {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: #fff;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--brown);
+    }
+
+    .location {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      font-weight: 700;
+      color: #695244;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .more {
+      position: absolute;
+      right: 14px;
+      width: 62px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid #eeeeee;
+      background: #fafafa;
+      display: grid;
+      place-items: center;
+      color: #302a25;
+      font-size: 20px;
+      line-height: 0;
+    }
+
+    .hero {
+      margin: 6px 12px 0;
+      height: 212px;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(255, 120, 31, .98), rgba(255, 174, 91, .94)),
+        radial-gradient(circle at 82% 26%, rgba(255,255,255,.3), transparent 28%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .18;
+      background-image:
+        radial-gradient(circle, #fff 0 3px, transparent 4px),
+        radial-gradient(circle, #fff 0 4px, transparent 5px),
+        radial-gradient(circle, #fff 0 3px, transparent 4px),
+        radial-gradient(circle, #fff 0 9px, transparent 10px);
+      background-size: 86px 86px;
+      background-position: 10px 12px, 24px 6px, 38px 12px, 24px 32px;
+      transform: rotate(-12deg);
+    }
+
+    .hero::after {
+      content: "PETMEET";
+      position: absolute;
+      right: -34px;
+      top: 34px;
+      font-size: 72px;
+      letter-spacing: -3px;
+      font-weight: 1000;
+      color: rgba(255,255,255,.18);
+      transform: rotate(-8deg);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 26px 22px;
+      color: #fff;
+    }
+
+    .hero-small {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 6px;
+      margin-bottom: 12px;
+      opacity: .95;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      line-height: 1.05;
+      margin-bottom: 9px;
+      text-shadow: 0 5px 16px rgba(101, 50, 13, .2);
+    }
+
+    .hero p {
+      font-size: 18px;
+      line-height: 1.55;
+      font-weight: 900;
+    }
+
+    .hero-pets {
+      position: absolute;
+      right: 18px;
+      bottom: 10px;
+      z-index: 2;
+      font-size: 76px;
+      filter: drop-shadow(0 8px 12px rgba(88, 47, 17, .18));
+    }
+
+    .quick {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 18px 10px 13px;
+      background: #fff;
+    }
+
+    .quick-item {
+      text-align: center;
+      color: #dc6929;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .quick-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 8px;
+      border-radius: 20px;
+      background:
+        linear-gradient(180deg, #fff8f0, #ffeada);
+      border: 1px solid #ffe0c3;
+      display: grid;
+      place-items: center;
+      font-size: 31px;
+      box-shadow: 0 8px 20px rgba(255, 122, 26, .10);
+    }
+
+    .tabs {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      padding: 0 18px;
+      border-top: 8px solid #f7f7f7;
+      background: #fff;
+      color: #999;
+      font-size: 18px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .tab {
+      position: relative;
+      cursor: pointer;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .tab.active {
+      color: #222;
+      font-weight: 1000;
+    }
+
+    .tab.active::after {
+      content: "";
+      position: absolute;
+      left: 2px;
+      bottom: -13px;
+      width: 34px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--orange);
+    }
+
+    .filter {
+      margin-left: auto;
+      color: #333;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .search {
+      padding: 10px 16px 4px;
+      background: #fff;
+    }
+
+    .search input {
+      width: 100%;
+      height: 39px;
+      border: 0;
+      outline: none;
+      border-radius: 999px;
+      padding: 0 15px;
+      background: #f5f5f5;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .pet-list {
+      padding: 10px 12px 90px;
+      background: #fff;
+      min-height: 430px;
+    }
+
+    .pet-card {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 12px;
+      padding: 0 0 17px;
+      margin-bottom: 17px;
+      border-bottom: 1px solid #f1f1f1;
+    }
+
+    .photo {
+      width: 150px;
+      height: 124px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ffefd7, #ffd7bf);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      font-size: 62px;
+    }
+
+    .photo .badge {
+      position: absolute;
+      left: 0;
+      top: 0;
+      background: #ff741b;
+      color: #fff;
+      padding: 5px 10px;
+      font-size: 13px;
+      font-weight: 900;
+      border-bottom-right-radius: 10px;
+    }
+
+    .photo .badge.rescue {
+      background: var(--blue);
+    }
+
+    .photo .badge.adopted {
+      background: var(--red);
+    }
+
+    .content {
+      min-width: 0;
+      padding-top: 2px;
+    }
+
+    .title {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 21px;
+      font-weight: 1000;
+      color: #211d1a;
+      margin-bottom: 8px;
+    }
+
+    .female {
+      color: #ff55b6;
+      font-weight: 1000;
+    }
+
+    .male {
+      color: #2c94d7;
+      font-weight: 1000;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      border: 1px solid #e46a4e;
+      color: #cf573a;
+      border-radius: 7px;
+      padding: 2px 7px;
+      font-size: 13px;
+      background: #fff;
+      font-weight: 800;
+    }
+
+    .tag.gray {
+      background: #f4f4f4;
+      color: #333;
+      border-color: #e8e8e8;
+    }
+
+    .desc {
+      color: #777;
+      font-size: 14px;
+      line-height: 1.55;
+      height: 43px;
+      overflow: hidden;
+    }
+
+    .code {
+      margin-top: 8px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #222;
+    }
+
+    .bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 74px;
+      background: rgba(255,255,255,.98);
+      border-top: 1px solid #eeeeee;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 20;
+    }
+
+    .nav-item {
+      display: grid;
+      place-items: center;
+      gap: 2px;
+      color: #777;
+      font-size: 13px;
+      font-weight: 800;
+      padding-top: 8px;
+    }
+
+    .nav-item span {
+      font-size: 27px;
+      line-height: 1;
+    }
+
+    .nav-item.active {
+      color: var(--orange);
+    }
+
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, .52);
+      z-index: 99;
+      padding: 16px;
+    }
+
+    .modal {
+      width: min(390px, 94vw);
+      max-height: 78vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 24px;
+      background:
+        linear-gradient(rgba(255,253,248,.94), rgba(255,253,248,.94)),
+        linear-gradient(#f7eadf 1px, transparent 1px),
+        linear-gradient(90deg, #f7eadf 1px, transparent 1px);
+      background-size: auto, 18px 18px, 18px 18px;
+      border: 3px solid #fff;
+      box-shadow: 0 26px 70px rgba(0,0,0,.22);
+      position: relative;
+    }
+
+    .modal h2 {
+      color: var(--orange);
+      font-size: 30px;
+      text-align: center;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    .modal p,
+    .modal li {
+      color: #b94f21;
+      font-size: 16px;
+      line-height: 1.85;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .modal ul {
+      list-style: none;
+    }
+
+    .close {
+      position: absolute;
+      right: 14px;
+      top: 12px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 0;
+      background: #ff5b3a;
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .empty {
+      display: none;
+      text-align: center;
+      padding: 54px 0;
+      color: #aaa;
+      font-weight: 800;
+    }
+
+    @media (max-width: 460px) {
+      .stage {
+        padding: 0;
+      }
+
+      .phone {
+        width: 100%;
+        min-height: 100vh;
+        border-radius: 0;
+      }
+    }
+
+    .filter-modal {
+      width: min(390px, 94vw);
+      max-height: 78vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 26px 24px 92px;
+      background: #fff;
+      box-shadow: 0 26px 70px rgba(0,0,0,.22);
+      position: relative;
+    }
+
+    .filter-modal h2 {
+      color: #222;
+      font-size: 24px;
+      margin-bottom: 22px;
+      text-align: left;
+    }
+
+    .filter-section-title {
+      margin: 22px 0 14px;
+      color: #222;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .filter-row {
+      min-height: 58px;
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      align-items: center;
+      gap: 12px;
+      color: #111;
+      font-size: 16px;
+    }
+
+    .filter-options {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .filter-option {
+      min-width: 68px;
+      height: 34px;
+      padding: 0 13px;
+      border: 1px solid #dddddd;
+      border-radius: 12px;
+      background: #fff;
+      color: #666;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .filter-option.active {
+      border-color: var(--orange);
+      background: var(--orange3);
+      color: var(--orange);
+      font-weight: 900;
+    }
+
+    .filter-footer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 72px;
+      border-top: 1px solid #eeeeee;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding: 12px 30px;
+      background: #fff;
+      border-radius: 0 0 22px 22px;
+    }
+
+    .filter-footer button {
+      border: 0;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .filter-cancel {
+      background: #f2f2f2;
+      color: var(--orange);
+    }
+
+    .filter-confirm {
+      background: var(--orange);
+      color: #fff;
+    }
+
+    .pet-img {
+      width: 100%;
+      height: 120%;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <main class="phone">
+      <header class="topbar">
+        <div class="location">📍 宠遇救助站</div>
+        宠遇
+        <div class="more">•••</div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-content">
+          <div class="hero-small">PET MEET</div>
+          <h1>宠遇</h1>
+          <p>领养代替购买<br>让爱有家可归</p>
+        </div>
+        <div class="hero-pets">🐱🐶</div>
+      </section>
+
+      <section class="quick">
+        <div class="quick-item" onclick="openModal('noticeModal')">
+          <div class="quick-icon">📖</div>
+          领养须知
+        </div>
+        <div class="quick-item" onclick="openModal('applyModal')">
+          <div class="quick-icon">📝</div>
+          申请书
+        </div>
+        <div class="quick-item" onclick="openModal('quizModal')">
+          <div class="quick-icon">🧠</div>
+          知识测验
+        </div>
+        <div class="quick-item" onclick="openModal('adminModal')">
+          <div class="quick-icon">🛡️</div>
+          管理看板
+        </div>
+      </section>
+
+      <section class="tabs">
+        <div class="tab active" data-type="全部">全部</div>
+        <div class="tab" data-type="猫">猫咪</div>
+        <div class="tab" data-type="狗">狗狗</div>
+        <div class="filter" onclick="openModal('filterModal')">筛选 ⌕</div>
+      </section>
+
+      <section class="search">
+        <input id="searchInput" type="text" placeholder="搜索名称或种类" />
+      </section>
+
+      <section class="pet-list" id="petList">
+        <article class="pet-card" data-name="桃桃" data-type="猫咪" data-sex="母" data-age="2个月" data-vaccine="已接种" data-status="待领养">
+          <div class="photo">
+            <img class="pet-img" src="images/taotao.jpg" alt="桃桃">
+            <span class="badge">待领养</span>
+            🐱
+          </div>
+          <div class="info">
+            <div class="title">桃桃 <span class="female">♀</span></div>
+            <div class="tags">
+              <span class="tag gray">2个月</span>
+              <span class="tag">猫咪</span>
+              <span class="tag">已接种</span>
+              <span class="tag">待领养</span>
+            </div>
+            <div class="desc">一只在垃圾桶被救助的小猫，性格活泼好动，亲人</div>
+            <div class="code">编号：1</div>
+          </div>
+        </article>
+
+        <article class="pet-card" data-name="奶糖" data-type="狗狗" data-sex="公" data-age="1岁" data-vaccine="已接种" data-status="待领养">
+          <div class="photo">
+             <img class="pet-img" src="images/naitang.jpg" alt="奶糖" style="width:100%; height:102%; object-fit:cover; >
+            <span class="badge">待领养</span>
+            🐶
+          </div>
+          <div class="content">
+            <div class="title">奶糖 <span class="male">♂</span></div>
+            <div class="tags">
+              <span class="tag gray">1岁</span>
+              <span class="tag">狗狗</span>
+              <span class="tag">已接种</span>
+              <span class="tag">待领养</span>
+            </div>
+            <div class="desc">性格亲人，很聪明，需要规律性遛弯和牵引外出，否则会难过到吃不下饭</div>
+            <div class="code">编号：2</div>
+          </div>
+        </article>
+
+        <article class="pet-card" data-name="团子" data-type="猫咪" data-sex="公" data-age="半岁" data-vaccine="未接种" data-status="救助中">
+          <div class="photo">
+             <img class="pet-img" src="images/tuanzi.jpg" alt="团子">
+            <span class="badge rescue">救助中</span>
+            🐱
+          </div>
+          <div class="content">
+            <div class="title">团子 <span class="male">♂</span></div>
+            <div class="tags">
+              <span class="tag gray">半岁</span>
+              <span class="tag">猫咪</span>
+              <span class="tag">未接种</span>
+              <span class="tag">救助中</span>
+            </div>
+            <div class="desc">目前处于救助照护阶段，暂不开放领养申请，需持续观察健康状态</div>
+            <div class="code">编号：3</div>
+          </div>
+        </article>
+
+        <article class="pet-card" data-name="乌龙" data-type="狗狗" data-sex="公" data-age="3岁" data-vaccine="已接种" data-status="已领养">
+          <div class="photo">
+            <img class="pet-img" src="images/wulong.jpg" alt="乌龙">
+            <span class="badge adopted">已领养</span>
+            🐶
+          </div>
+          <div class="content">
+            <div class="title">乌龙 <span class="male">♂</span></div>
+            <div class="tags">
+              <span class="tag gray">3岁</span>
+              <span class="tag">狗狗</span>
+              <span class="tag">已接种</span>
+              <span class="tag">已领养</span>
+            </div>
+            <div class="desc">后肢受损的柯基，安静，不拆家，习惯闻身边的各种气味来保持好奇心</div>
+            <div class="code">编号：4</div>
+          </div>
+        </article>
+
+        <div class="empty" id="empty">没有找到符合条件的宠物</div>
+      </section>
+
+      <nav class="bottom">
+        <div class="nav-item active"><span style="font-size:36px;">⌂</span>首页</div>
+        <div class="nav-item"><span>🐾</span>宠物</div>
+        <div class="nav-item"><span>📝</span>申请</div>
+        <div class="nav-item"><span>👤</span>我的</div>
+      </nav>
+    </main>
+  </div>
+
+  <div class="modal-mask" id="noticeModal">
+    <div class="modal">
+      <button class="close" onclick="closeModal('noticeModal')">×</button>
+      <h2>领养须知</h2>
+      <p>1. 领养不是一时兴起，而是一份长期责任。</p>
+      <p>2. 领养前需要确认经济条件、居住环境、家人或室友意见以及每日陪伴时间。</p>
+      <p>3. 已领养或救助中的宠物不可重复提交申请。</p>
+      <p>4. 本机构只负责宠物的领养相关工作，无法承担后续宠物的系列费用</p>
+    </div>
+  </div>
+
+  <div class="modal-mask" id="applyModal">
+    <div class="modal">
+      <button class="close" onclick="closeModal('applyModal')">×</button>
+      <h2>领养申请书</h2>
+      <ul>
+        <li>联系电话：需填写领养人本人电话</li>
+        <li>养宠经历：是否有长期照护小动物的经验</li>
+        <li>本人性格：是否耐心、细心、有责任感</li>
+        <li>家中其他动物：需如实填写家中宠物的情况</li>
+        <li>居住环境照片：拍摄不少于五张家中环境图片</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="modal-mask" id="quizModal">
+    <div class="modal">
+      <button class="close" onclick="closeModal('quizModal')">×</button>
+      <h2>生活习性测验</h2>
+      <p>系统会根据申请宠物类型自动出题：申请猫咪时考查猫砂盆、应激、饮水、抓挠和换粮；申请狗狗时考查牵引外出、分离焦虑、疫苗期社会化和遛弯需求。</p>
+      <p>满分 6 分，低于 5 分不能提交申请。</p>
+    </div>
+  </div>
+
+  <div class="modal-mask" id="adminModal">
+    <div class="modal">
+      <button class="close" onclick="closeModal('adminModal')">×</button>
+      <h2>管理看板</h2>
+      <p>宠物总数：4</p>
+      <p>待领养：2　救助中：1　已领养：1</p>
+    </div>
+  </div>
+
+
+  <div class="modal-mask" id="filterModal">
+    <div class="filter-modal">
+      <button class="close" onclick="closeModal('filterModal')">×</button>
+      <h2>筛选条件</h2>
+
+      <div class="filter-section-title">宠物信息</div>
+
+      <div class="filter-row">
+        <div>性别</div>
+        <div class="filter-options">
+          <button class="filter-option" data-filter="sex" data-value="公">公</button>
+          <button class="filter-option" data-filter="sex" data-value="母">母</button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div>种类</div>
+        <div class="filter-options">
+          <button class="filter-option" data-filter="type" data-value="猫咪">猫咪</button>
+          <button class="filter-option" data-filter="type" data-value="狗狗">狗狗</button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div>疫苗</div>
+        <div class="filter-options">
+          <button class="filter-option" data-filter="vaccine" data-value="已接种">已接种</button>
+          <button class="filter-option" data-filter="vaccine" data-value="未接种">未接种</button>
+          <button class="filter-option" data-filter="vaccine" data-value="未知">未知</button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div>状态</div>
+        <div class="filter-options">
+          <button class="filter-option" data-filter="status" data-value="待领养">待领养</button>
+          <button class="filter-option" data-filter="status" data-value="救助中">救助中</button>
+          <button class="filter-option" data-filter="status" data-value="已领养">已领养</button>
+        </div>
+      </div>
+
+      <div class="filter-footer">
+        <button class="filter-cancel" onclick="resetFilter()">取消</button>
+        <button class="filter-confirm" onclick="confirmFilter()">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab");
+    const cards = document.querySelectorAll(".pet-card");
+    const searchInput = document.getElementById("searchInput");
+    const empty = document.getElementById("empty");
+    const filterOptions = document.querySelectorAll(".filter-option");
+
+    let currentType = "全部";
+
+    let filters = {
+      sex: "",
+      type: "",
+      vaccine: "",
+      status: ""
+    };
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(item => item.classList.remove("active"));
+        tab.classList.add("active");
+        currentType = tab.dataset.type;
+        filterCards();
+      });
+    });
+
+    searchInput.addEventListener("input", filterCards);
+
+    filterOptions.forEach(option => {
+      option.addEventListener("click", () => {
+        const key = option.dataset.filter;
+        const value = option.dataset.value;
+
+        document.querySelectorAll(`.filter-option[data-filter="${key}"]`).forEach(item => {
+          item.classList.remove("active");
+        });
+
+        option.classList.add("active");
+        filters[key] = value;
+      });
+    });
+
+    function confirmFilter() {
+      closeModal("filterModal");
+      filterCards();
+      document.querySelector(".filter").textContent = "筛选 ✓";
+    }
+
+    function resetFilter() {
+      filters = {
+        sex: "",
+        type: "",
+        vaccine: "",
+        status: ""
+      };
+
+      filterOptions.forEach(option => {
+        option.classList.remove("active");
+      });
+
+      document.querySelector(".filter").textContent = "筛选 ⌕";
+      closeModal("filterModal");
+      filterCards();
+    }
+
+    function filterCards() {
+      const keyword = searchInput.value.trim();
+      let count = 0;
+
+      cards.forEach(card => {
+        const name = card.dataset.name;
+        const type = card.dataset.type;
+        const sex = card.dataset.sex;
+        const vaccine = card.dataset.vaccine;
+        const status = card.dataset.status;
+
+        const matchKeyword = !keyword || name.includes(keyword) || type.includes(keyword);
+        const matchType = currentType === "全部" || type.includes(currentType);
+
+        const matchFilter =
+          (!filters.sex || sex === filters.sex) &&
+          (!filters.type || type === filters.type) &&
+          (!filters.vaccine || vaccine === filters.vaccine) &&
+          (!filters.status || status === filters.status);
+
+        const show = matchKeyword && matchType && matchFilter;
+        card.style.display = show ? "grid" : "none";
+        if (show) count++;
+      });
+
+      empty.style.display = count === 0 ? "block" : "none";
+    }
+
+    function openModal(id) {
+      document.getElementById(id).style.display = "flex";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+  </script>
+</body>
+</html>
